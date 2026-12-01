@@ -15,7 +15,7 @@ Obstacle::~Obstacle()
 
 void Obstacle::Initialize()
 {
-	hModel_ = Model::Load("WallPrefabDemo.fbx");
+	hModel_ = Model::Load("LightBlueCude.fbx");
 	assert(hModel_ >= 0);
 }
 
