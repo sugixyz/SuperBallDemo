@@ -7,8 +7,8 @@
 
 namespace
 {
-    const float MARGIN_VALUE = 0.1f;
-    const XMVECTOR BOX_MARGIN = XMVectorSet(MARGIN_VALUE, MARGIN_VALUE, MARGIN_VALUE, MARGIN_VALUE);
+    const float MARGIN_VALUE = 0.15f;
+    const XMVECTOR BOX_MARGIN = XMVectorSet(MARGIN_VALUE, MARGIN_VALUE, MARGIN_VALUE, 1.0f);
 }
 
 void CollisionManager::Initialize()
@@ -368,7 +368,7 @@ void CollisionManager::IsHitOBBVsSphere(Collider* obb, Collider* sphere, Collisi
 
     // ボックス側は純粋な原点中心（-halfSize ~ +halfSize）で計算する
     XMVECTOR scaledHalfSize = XMLoadFloat3(&obbSize);
-    XMVECTOR wideHalfSize = scaledHalfSize * 0.5f;
+    XMVECTOR wideHalfSize = scaledHalfSize * 0.5f + BOX_MARGIN;
     XMVECTOR wideMin = -wideHalfSize;
     XMVECTOR wideMax = wideHalfSize;
 

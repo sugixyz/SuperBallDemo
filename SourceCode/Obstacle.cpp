@@ -15,8 +15,8 @@ Obstacle::~Obstacle()
 
 void Obstacle::Initialize()
 {
-	hModel_ = Model::Load("LightBlueCube.fbx");
-	assert(hModel_ >= 0);
+//	hModel_ = Model::Load("LightBlueCube.fbx");
+//	assert(hModel_ >= 0);
 }
 
 void Obstacle::Update()
@@ -58,4 +58,8 @@ void Obstacle::SetObject(const ObjectData& data)
 		OBBCollider* col = new OBBCollider(COL_OFFSET, transform_.scale_, filter);
 		AddCollider(col);
 	}
+
+	std::string modelName = data.color + "Cube.fbx";
+	hModel_ = Model::Load(modelName);
+	assert(hModel_ >= 0);
 }

@@ -26,7 +26,7 @@ Fighter::~Fighter()
 
 void Fighter::Initialize()
 {
-	transform_.position_.y = 1.0f;
+	transform_.position_.y = 0.0f;
 
 	hModel_ = Model::Load("PlayerDemo.fbx");
 	assert(hModel_ >= 0);
@@ -39,15 +39,13 @@ void Fighter::Initialize()
 	AddCollider(col);
 
 	health_ = new HealthComponent();
-	assert(health_ != nullptr);
 	move_ = new MoveComponent();
-	assert(move_ != nullptr);
 
 	health_->Initialize(MAX_HP);
 
 	move_->SetSpeed(MOVE_SPEED);
 	move_->ResetVelocity();
-	move_->EnableGravity();
+	//move_->EnableGravity();
 
 	SetDynamic();
 
