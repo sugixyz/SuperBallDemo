@@ -18,7 +18,8 @@ Ball::~Ball()
 
 void Ball::Initialize()
 {
-	hModel_ = Model::Load("BulletDemo.fbx");
+	std::string modelName = GetRandomColor() + "Ball.fbx";
+	hModel_ = Model::Load(modelName);
 	assert(hModel_ >= 0);
 
 	CollisionFilter filter = CollisionFilter(CollisionLayer::BALL);
@@ -178,27 +179,30 @@ void Ball::CollisionBall(CollisionData data)
 	move_->SetSpeed(speed);
 }
 
-XMVECTOR Ball::CalculateBoxCollsionNormal(XMVECTOR spherePos, XMVECTOR boxCenter, XMVECTOR boxMin, XMVECTOR boxMax)
-{
-	//ボックス表面上の、球の中心の最近点を計算
-	XMVECTOR closestPoint = XMVectorClamp(spherePos, boxMin, boxMax);
-
-	//法線
-	XMVECTOR normal = spherePos - closestPoint;
-
-	return XMVector3Normalize(normal);
-}
-
-XMVECTOR Ball::CalculateSphereCollisionNormal(XMVECTOR sphereAPos, XMVECTOR sphereBPos)
-{
-	XMVECTOR direction = sphereAPos - sphereBPos;
-
-	return XMVector3Normalize(direction);
-}
-
 XMVECTOR Ball::CalculateSphereCollisionTangentLine(XMVECTOR normal)
 {
 	XMVECTOR tangentLine = XMVector3Cross(normal, UP);
 
 	return XMVector3Normalize(tangentLine);
+}
+
+std::string Ball::GetRandomColor()
+{
+	std::string color = "";
+
+	int pattern = rand() % 3;
+	switch (pattern)
+	{
+	case 0:
+		color = "Red";
+		break;
+	case 1:
+		color = "Blue";
+		break;
+	case 2:
+		color = "Green";
+		break;
+	}
+
+	return color;
 }

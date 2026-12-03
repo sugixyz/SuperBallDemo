@@ -29,12 +29,10 @@ private:
 	void CollisionPlayer(GameObject* player, Collider* col);
 	//ボールに接触したときの処理
 	void CollisionBall(CollisionData data);
-	//ボックスとの法線を計算する関数
-	XMVECTOR CalculateBoxCollsionNormal(XMVECTOR spherePos, XMVECTOR boxCenter, XMVECTOR boxMin, XMVECTOR boxMax);
-	//球との法線を計算する関数
-	XMVECTOR CalculateSphereCollisionNormal(XMVECTOR sphereAPos, XMVECTOR sphereBPos);
 	//球との接線を計算する関数
 	XMVECTOR CalculateSphereCollisionTangentLine(XMVECTOR normal);
+	//球の色をランダムで取得する関数
+	std::string GetRandomColor();
 private:
 	//モデルハンドル
 	int hModel_;

@@ -1,7 +1,7 @@
 ﻿#include "ObjectSpawner.h"
 #include"ObjectLoader.h"
 #include"Obstacle.h"
-#include"Balloon.h"
+#include"Target.h"
 #include<string>
 
 ObjectSpawner::ObjectSpawner()
@@ -15,7 +15,7 @@ ObjectSpawner::~ObjectSpawner()
 
 bool ObjectSpawner::SpawnObject()
 {
-    std::string filename = "objectData.csv";
+    const std::string filename = "objectData.csv";
     std::vector<ObjectData> spawnDatas = ObjectLoader::GetInstance().Load(filename);
     
     for (auto data : spawnDatas)
@@ -25,12 +25,12 @@ bool ObjectSpawner::SpawnObject()
             Obstacle* obs = Instantiate<Obstacle>(parent_);
             obs->SetObject(data);
         }
-        else if (data.name == "Balloon")
-        {
-            Balloon* bln = Instantiate<Balloon>(parent_);
-            bln->SetObject(data);
-        }
     }
+
+    GameObject* target = Instantiate<Target>(parent_);
+    target->SetPosition(0.0f, 2.0f, 2.0f);
+    target->SetRotateX(-90);
+
 
     return true;
 }
