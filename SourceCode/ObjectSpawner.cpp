@@ -27,9 +27,9 @@ bool ObjectSpawner::SpawnObject()
         }
     }
 
-    GameObject* target = Instantiate<Target>(parent_);
-    target->SetPosition(0.0f, 2.0f, 2.0f);
-    target->SetRotateX(-90);
+    //Target* target = Instantiate<Target>(parent_);
+    //target->SetPosition(0.0f, 2.0f, 2.0f);
+    //target->SetRotateX(90);
 
 
     return true;

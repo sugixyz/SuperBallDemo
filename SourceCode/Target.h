@@ -1,4 +1,4 @@
-#pragma once
+﻿#pragma once
 #include "../Engine/GameObject.h"
 
 class Target : public GameObject
@@ -15,9 +15,6 @@ public:
 	void OnEnable() override;
 
 	void OnCollision(const CollisionData& data) override;
-
-	void SetPlayer(GameObject* player);
 private:
 	int hModel_;
-	GameObject* player_;
 };
