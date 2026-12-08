@@ -1,13 +1,6 @@
 ﻿#include "Gun.h"
 #include"../Engine/Model.h"
 #include"Ball.h"
-#include"../Engine/Text.h"
-
-namespace
-{
-	Text* text = new Text();
-	int count = 0;
-}
 
 Gun::Gun(GameObject* parent)
 	:GameObject(parent,"Gun"),
@@ -33,8 +26,6 @@ void Gun::Initialize()
 
 	SetDynamic();
 
-	text->Initialize();
-
 	ballPool_.InitializePool<Ball>(this, BALL_COUNT);
 }
 
@@ -46,8 +37,6 @@ void Gun::Draw()
 {
 	Model::SetTransform(hModel_, transform_);
 	Model::Draw(hModel_);
-
-	text->Draw(500, 100, count);
 }
 
 void Gun::Release()
@@ -72,8 +61,6 @@ void Gun::ShootBullet()
 	XMFLOAT3 dir;
 	XMStoreFloat3(&dir, XMVector3Normalize(vMove));
 	ball->SetMoveDirection(dir);
-
-	count++;
 }
 
 void Gun::Reload()
