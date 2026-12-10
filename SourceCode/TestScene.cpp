@@ -6,13 +6,16 @@
 
 //コンストラクタ
 TestScene::TestScene(GameObject * parent)
-	: GameObject(parent, "TestScene")
+	: GameObject(parent, "TestScene"),
+	score_(nullptr)
 {
 }
 
 //初期化
 void TestScene::Initialize()
 {
+	score_ = new Score();
+
 	Fighter* fighter = Instantiate<Fighter>(this);
 	fighter->SetController(new PlayerController());
 

@@ -219,6 +219,8 @@ void GameObject::KillObjectSub(GameObject * obj)
 		}
 		list->clear();
 	}
+
+	obj->OnDisable();
 	obj->Release();
 }
 

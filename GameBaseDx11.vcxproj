@@ -93,6 +93,7 @@
       <SDLCheck>true</SDLCheck>
       <ConformanceMode>true</ConformanceMode>
       <RuntimeLibrary>MultiThreadedDebug</RuntimeLibrary>
+      <LanguageStandard>stdcpp20</LanguageStandard>
     </ClCompile>
   </ItemDefinitionGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
@@ -163,6 +164,7 @@
     <ClCompile Include="SourceCode\ObjectSpawner.cpp" />
     <ClCompile Include="SourceCode\Obstacle.cpp" />
     <ClCompile Include="SourceCode\PlayerController.cpp" />
+    <ClCompile Include="SourceCode\Score.cpp" />
     <ClCompile Include="SourceCode\Target.cpp" />
     <ClCompile Include="SourceCode\TestScene.cpp" />
   </ItemGroup>
@@ -181,6 +183,7 @@
     <ClInclude Include="Engine\CsvReader.h" />
     <ClInclude Include="Engine\Debug.h" />
     <ClInclude Include="Engine\Direct3D.h" />
+    <ClInclude Include="Engine\EventChannel.h" />
     <ClInclude Include="Engine\Fbx.h" />
     <ClInclude Include="Engine\FbxParts.h" />
     <ClInclude Include="Engine\GameObject.h" />
@@ -213,6 +216,7 @@
     <ClInclude Include="SourceCode\ObjectSpawner.h" />
     <ClInclude Include="SourceCode\Obstacle.h" />
     <ClInclude Include="SourceCode\PlayerController.h" />
+    <ClInclude Include="SourceCode\Score.h" />
     <ClInclude Include="SourceCode\Target.h" />
     <ClInclude Include="SourceCode\TestScene.h" />
   </ItemGroup>

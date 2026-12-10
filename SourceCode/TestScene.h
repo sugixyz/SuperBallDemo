@@ -1,5 +1,7 @@
 #pragma once
 #include "../Engine/GameObject.h"
+#include"Score.h"
+
 
 //テストシーンを管理するクラス
 class TestScene : public GameObject
@@ -16,4 +18,6 @@ public:
 	void Draw() override;
 	//開放
 	void Release() override;
+private:
+	Score* score_;
 };

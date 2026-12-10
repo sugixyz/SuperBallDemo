@@ -214,6 +214,7 @@ T* Instantiate(GameObject* pParent)
 		pParent->PushBackChild(pNewObject);
 	}
 	pNewObject->Initialize();
+	pNewObject->OnEnable();
 	return pNewObject;
 }
 

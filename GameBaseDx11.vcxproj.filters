@@ -158,7 +158,12 @@
     <ClCompile Include="SourceCode\ObjectSpawner.cpp">
       <Filter>Other</Filter>
     </ClCompile>
-    <ClCompile Include="SourceCode\Target.cpp" />
+    <ClCompile Include="SourceCode\Target.cpp">
+      <Filter>Object</Filter>
+    </ClCompile>
+    <ClCompile Include="SourceCode\Score.cpp">
+      <Filter>Other</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Engine\BoxCollider.h">
@@ -304,6 +309,12 @@
     </ClInclude>
     <ClInclude Include="SourceCode\Target.h">
       <Filter>Object</Filter>
+    </ClInclude>
+    <ClInclude Include="SourceCode\Score.h">
+      <Filter>Other</Filter>
+    </ClInclude>
+    <ClInclude Include="Engine\EventChannel.h">
+      <Filter>01Engine\ResourceManager</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
