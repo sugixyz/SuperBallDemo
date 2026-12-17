@@ -39,6 +39,9 @@
     <Filter Include="Other">
       <UniqueIdentifier>{3c6cf803-88c7-4605-a089-0e137de3156e}</UniqueIdentifier>
     </Filter>
+    <Filter Include="UI">
+      <UniqueIdentifier>{259a356b-a016-4bf6-b9cc-a5a5307e039c}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="Engine\BoxCollider.cpp">
@@ -318,6 +321,9 @@
     </ClInclude>
     <ClInclude Include="Engine\EventBus.h">
       <Filter>01Engine\ResourceManager</Filter>
+    </ClInclude>
+    <ClInclude Include="Engine\Canvas.h">
+      <Filter>UI</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>

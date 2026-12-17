@@ -173,6 +173,7 @@
     <ClInclude Include="Engine\BillBoard.h" />
     <ClInclude Include="Engine\BoxCollider.h" />
     <ClInclude Include="Engine\Camera.h" />
+    <ClInclude Include="Engine\Canvas.h" />
     <ClInclude Include="Engine\Collider.h" />
     <ClInclude Include="Engine\Collision.h" />
     <ClInclude Include="Engine\CollisionData.h" />
