@@ -21,6 +21,7 @@
 #include "Timer.h"
 #include"Debug.h"
 #include"Collision.h"
+#include"Canvas.h"
 
 #pragma comment(lib,"Winmm.lib")
 
@@ -152,11 +153,14 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLine
 				//全オブジェクトを描画
 				//ルートオブジェクトのDrawを呼んだあと、自動的に子、孫のUpdateが呼ばれる
 				pRootObject->DrawSub();
+
 				//コライダーを描画
 				Collision::DrawColliders();
 
 				//エフェクトの描画
 				VFX::Draw();
+
+				Canvas::GetInstance().DrawUI();
 
 				//描画終了
 				Direct3D::EndDraw();
@@ -177,6 +181,7 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLine
 	Audio::AllRelease();
 	Model::AllRelease();
 	Image::AllRelease();
+	Canvas::GetInstance().ClearCanvas();
 	pRootObject->ReleaseSub();
 	Collision::ReleaseColliiders();
 	SAFE_DELETE(pRootObject);

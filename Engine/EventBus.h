@@ -1,4 +1,4 @@
-#pragma once
+﻿#pragma once
 
 #include"EventChannel.h"
 #include<tuple>
@@ -19,8 +19,8 @@ public:
 	~EventBus() = default;
 
 	//コピーの禁止
-	EventBus(const EventBus&) = default;
-	EventBus& operator= (const EventBus&) = default;
+	EventBus(const EventBus&) = delete;
+	EventBus& operator= (const EventBus&) = delete;
 
 	/// <summary>
 	/// 指定のイベントにリスナーを登録
@@ -43,7 +43,7 @@ public:
 	template <EventId id>
 	void Unsubscribe(ListenerId listenerId)
 	{
-		GetChannel<id>().Remove(id);
+		GetChannel<id>().Remove(listenerId);
 	}
 
 	/// <summary>
@@ -84,7 +84,7 @@ private:
 	template<EventId id>
 	auto& GetChannel()
 	{
-		return std::get<static_cast<std::stize_t>(id)>(channels_);
+		return std::get<static_cast<std::size_t>(id)>(channels_);
 	}
 private:
 	using ChannelTuple = std::tuple<

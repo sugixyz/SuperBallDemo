@@ -5,6 +5,7 @@
 #include "Image.h"
 #include "Audio.h"
 
+#include"Canvas.h"
 
 //コンストラクタ
 SceneManager::SceneManager(GameObject * parent)
@@ -27,6 +28,8 @@ void SceneManager::Update()
 	//次のシーンが現在のシーンと違う　＝　シーンを切り替えなければならない
 	if (currentSceneID_ != nextSceneID_)
 	{
+		Canvas::GetInstance().ClearCanvas();
+
 		//そのシーンのオブジェクトを全削除
 		KillAllChildren();
 

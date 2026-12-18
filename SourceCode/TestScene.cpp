@@ -3,18 +3,25 @@
 #include"PlayerController.h"
 #include"AutoController.h"
 #include"ObjectSpawner.h"
+#include"../Engine/SceneManager.h"
+
+#include"../Engine/EventBus.h"
+#include"../Engine/Canvas.h"
+#include"TimerUI.h"
 
 //コンストラクタ
 TestScene::TestScene(GameObject * parent)
 	: GameObject(parent, "TestScene"),
-	score_(nullptr)
+	event_(nullptr)
 {
 }
 
 //初期化
 void TestScene::Initialize()
 {
-	score_ = new Score();
+	event_ = new EventBus();
+
+	InitializeUI();
 
 	Fighter* fighter = Instantiate<Fighter>(this);
 	fighter->SetController(new PlayerController());
@@ -22,10 +29,6 @@ void TestScene::Initialize()
 	ObjectSpawner spawner = ObjectSpawner();
 	spawner.SetObjectParent(this);
 	spawner.SpawnObject();
-
-	//Fighter* ai = Instantiate<Fighter>(this);
-	//ai->SetController(new AutoController());
-
 }
 
 //更新
@@ -41,4 +44,17 @@ void TestScene::Draw()
 //開放
 void TestScene::Release()
 {
+	event_->ClearAll();
+	delete event_;
+}
+
+EventBus* TestScene::GetEvent()
+{
+	return event_;
+}
+
+void TestScene::InitializeUI()
+{
+	TimerUI* timer = new TimerUI(event_);
+	Canvas::GetInstance().AddUI(timer);
 }

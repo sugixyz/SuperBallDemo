@@ -1,6 +1,5 @@
-#include "RootObject.h"
+﻿#include "RootObject.h"
 #include "SceneManager.h"
-
 
 RootObject::RootObject():
 	GameObject(nullptr, "RootObject")
@@ -14,7 +13,7 @@ RootObject::~RootObject()
 
 void RootObject::Initialize()
 {
-	Instantiate<SceneManager>(this);
+	SceneManager* sceneManager = Instantiate<SceneManager>(this);
 }
 
 void RootObject::Update()

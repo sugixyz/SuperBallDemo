@@ -1,4 +1,4 @@
-#pragma once
+﻿#pragma once
 #include<algorithm>
 #include<array>
 #include<cstdint>
@@ -42,14 +42,13 @@ public:
 	{
 		if (id == InvalidListenerId)return;
 
-		listeners_.erase
-		{
+		listeners_.erase(
 			std::remove_if(
 				listeners_.begin(),
 				listeners_.end(),
-				[id](const Listener& listener) {return listener.id == id;}
+				[id](const Listener& listener) { return listener.id == id; }),
 			listeners_.end()
-		};
+		);
 	}
 
 	/// <summary>

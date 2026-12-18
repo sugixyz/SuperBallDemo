@@ -130,6 +130,7 @@
     <ClCompile Include="Engine\BillBoard.cpp" />
     <ClCompile Include="Engine\BoxCollider.cpp" />
     <ClCompile Include="Engine\Camera.cpp" />
+    <ClCompile Include="Engine\Canvas.cpp" />
     <ClCompile Include="Engine\Collider.cpp" />
     <ClCompile Include="Engine\CollisionManager.cpp" />
     <ClCompile Include="Engine\CollisionMatrix.cpp" />
@@ -164,9 +165,9 @@
     <ClCompile Include="SourceCode\ObjectSpawner.cpp" />
     <ClCompile Include="SourceCode\Obstacle.cpp" />
     <ClCompile Include="SourceCode\PlayerController.cpp" />
-    <ClCompile Include="SourceCode\Score.cpp" />
     <ClCompile Include="SourceCode\Target.cpp" />
     <ClCompile Include="SourceCode\TestScene.cpp" />
+    <ClCompile Include="SourceCode\TimerUI.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Engine\Audio.h" />
@@ -195,6 +196,7 @@
     <ClInclude Include="Engine\Model.h" />
     <ClInclude Include="Engine\OBBCollider.h" />
     <ClInclude Include="Engine\Timer.h" />
+    <ClInclude Include="Engine\UI.h" />
     <ClInclude Include="Engine\VFX.h" />
     <ClInclude Include="Engine\RootObject.h" />
     <ClInclude Include="Engine\SceneManager.h" />
@@ -218,9 +220,9 @@
     <ClInclude Include="SourceCode\ObjectSpawner.h" />
     <ClInclude Include="SourceCode\Obstacle.h" />
     <ClInclude Include="SourceCode\PlayerController.h" />
-    <ClInclude Include="SourceCode\Score.h" />
     <ClInclude Include="SourceCode\Target.h" />
     <ClInclude Include="SourceCode\TestScene.h" />
+    <ClInclude Include="SourceCode\TimerUI.h" />
   </ItemGroup>
   <ItemGroup>
     <FxCompile Include="Assets\Shader\BillBoard.hlsl">
