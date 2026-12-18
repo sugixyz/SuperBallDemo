@@ -8,6 +8,7 @@
 #include"../Engine/EventBus.h"
 #include"../Engine/Canvas.h"
 #include"TimerUI.h"
+#include"../Engine/Timer.h"
 
 //コンストラクタ
 TestScene::TestScene(GameObject * parent)
@@ -34,6 +35,16 @@ void TestScene::Initialize()
 //更新
 void TestScene::Update()
 {
+	static int second = 0;
+	static float timer = 0.0f;
+	timer += Timer::GetDeltaTime();
+
+	if (timer >= 1.0f)
+	{
+		second++;
+		event_->Publish<EventId::TIMER_UPDATED>(second);
+		timer = 0.0f;
+	}
 }
 
 //描画
