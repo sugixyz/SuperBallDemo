@@ -31,7 +31,7 @@ void TimerUI::Draw()
 {
 	char timer[30];
 	sprintf_s(timer, sizeof(timer), "TIME:%0.1f", timer_);
-	text_->Draw(100, 100, timer);
+	text_->Draw(20, 40, timer);
 }
 
 void TimerUI::Release()

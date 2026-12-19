@@ -8,12 +8,16 @@
 #include"../Engine/EventBus.h"
 #include"../Engine/Canvas.h"
 #include"TimerUI.h"
+#include"ScoreUI.h"
 #include"../Engine/Timer.h"
 
 //コンストラクタ
 TestScene::TestScene(GameObject * parent)
 	: GameObject(parent, "TestScene"),
-	event_(nullptr)
+	event_(nullptr),
+	timer_(0.0f),
+	prevTimer_(0.0f),
+	score_(0)
 {
 }
 
@@ -21,6 +25,8 @@ TestScene::TestScene(GameObject * parent)
 void TestScene::Initialize()
 {
 	event_ = new EventBus();
+	timer_ = PLAY_TIME + 1;
+	prevTimer_ = timer_;
 
 	InitializeUI();
 
@@ -30,20 +36,22 @@ void TestScene::Initialize()
 	ObjectSpawner spawner = ObjectSpawner();
 	spawner.SetObjectParent(this);
 	spawner.SpawnObject();
+
+	event_->Subscribe<EventId::ADD_SCORE>(
+		[this](int value) 
+		{
+			this->AddScore(value);
+		}
+	);
 }
 
 //更新
 void TestScene::Update()
 {
-	static int second = 0;
-	static float timer = 0.0f;
-	timer += Timer::GetDeltaTime();
-
-	if (timer >= 1.0f)
+	timer_ -= Timer::GetDeltaTime();
+	if (static_cast<int>(timer_) != static_cast<int>(prevTimer_))
 	{
-		second++;
-		event_->Publish<EventId::TIMER_UPDATED>(second);
-		timer = 0.0f;
+		event_->Publish<EventId::TIMER_UPDATED>(static_cast<int>(timer_));
 	}
 }
 
@@ -68,4 +76,14 @@ void TestScene::InitializeUI()
 {
 	TimerUI* timer = new TimerUI(event_);
 	Canvas::GetInstance().AddUI(timer);
+
+	ScoreUI* score = new ScoreUI(event_);
+	Canvas::GetInstance().AddUI(score);
+}
+
+void TestScene::AddScore(int value)
+{
+	score_ += value;
+
+	event_->Publish<EventId::SCORE_CHANGED>(score_);
 }

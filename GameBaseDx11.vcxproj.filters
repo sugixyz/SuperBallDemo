@@ -170,6 +170,9 @@
     <ClCompile Include="SourceCode\TimerUI.cpp">
       <Filter>UI</Filter>
     </ClCompile>
+    <ClCompile Include="SourceCode\ScoreUI.cpp">
+      <Filter>UI</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Engine\BoxCollider.h">
@@ -329,6 +332,9 @@
       <Filter>UI</Filter>
     </ClInclude>
     <ClInclude Include="Engine\UI.h">
+      <Filter>UI</Filter>
+    </ClInclude>
+    <ClInclude Include="SourceCode\ScoreUI.h">
       <Filter>UI</Filter>
     </ClInclude>
   </ItemGroup>

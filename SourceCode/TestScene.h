@@ -22,6 +22,12 @@ public:
 	EventBus* GetEvent();
 private:
 	void InitializeUI();
+	void AddScore(int value);
 private:
+	float prevTimer_;
+	float timer_;
 	EventBus* event_;
+	int score_;
+private:
+	static constexpr float PLAY_TIME = 60.0f;
 };
