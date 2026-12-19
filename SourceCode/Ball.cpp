@@ -69,28 +69,19 @@ void Ball::OnCollision(const CollisionData& data)
 	Collider* col = data.otherCollider;
 
 	std::string name = other->GetObjectName();
-	isColliding_ = true;
+	isColliding_ = false;
 
 	if (name == "Obstacle")
 	{
 		CollisionObstacle(data);
 		move_->ResetGravity();
-		return;
-	}
-	else if (name == "Fighter")
-	{
-		//CollisionPlayer(other,col);
-		isColliding_ = false;
-		return;
-	}
-	else if (name == "Balloon")
-	{
-		isColliding_ = false;
+		isColliding_ = true;
 		return;
 	}
 	else if (name == "Ball")
 	{
 		CollisionBall(data);
+		isColliding_ = true;
 		return;
 	}
 

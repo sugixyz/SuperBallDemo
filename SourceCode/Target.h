@@ -17,4 +17,8 @@ public:
 	void OnCollision(const CollisionData& data) override;
 private:
 	int hModel_;
+private:
+	static constexpr XMFLOAT3 COL_OFFSET = { 0.0f,0.0f,0.0f };
+	static constexpr float COL_RADIUS = 0.2f;
+	static constexpr int SCORE = 5;
 };

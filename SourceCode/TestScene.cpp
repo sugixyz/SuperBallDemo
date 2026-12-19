@@ -4,6 +4,7 @@
 #include"AutoController.h"
 #include"ObjectSpawner.h"
 #include"../Engine/SceneManager.h"
+#include"Target.h"
 
 #include"../Engine/EventBus.h"
 #include"../Engine/Canvas.h"
@@ -36,6 +37,9 @@ void TestScene::Initialize()
 	ObjectSpawner spawner = ObjectSpawner();
 	spawner.SetObjectParent(this);
 	spawner.SpawnObject();
+
+	Target* target = Instantiate<Target>(this);
+	target->SetPosition(0.0f, 2.0f, 0.0f);
 
 	event_->Subscribe<EventId::ADD_SCORE>(
 		[this](int value) 
