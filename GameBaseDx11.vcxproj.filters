@@ -164,8 +164,11 @@
     <ClCompile Include="SourceCode\Target.cpp">
       <Filter>Object</Filter>
     </ClCompile>
-    <ClCompile Include="SourceCode\Score.cpp">
-      <Filter>Other</Filter>
+    <ClCompile Include="Engine\Canvas.cpp">
+      <Filter>UI</Filter>
+    </ClCompile>
+    <ClCompile Include="SourceCode\TimerUI.cpp">
+      <Filter>UI</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
@@ -313,9 +316,6 @@
     <ClInclude Include="SourceCode\Target.h">
       <Filter>Object</Filter>
     </ClInclude>
-    <ClInclude Include="SourceCode\Score.h">
-      <Filter>Other</Filter>
-    </ClInclude>
     <ClInclude Include="Engine\EventChannel.h">
       <Filter>01Engine\ResourceManager</Filter>
     </ClInclude>
@@ -323,6 +323,12 @@
       <Filter>01Engine\ResourceManager</Filter>
     </ClInclude>
     <ClInclude Include="Engine\Canvas.h">
+      <Filter>UI</Filter>
+    </ClInclude>
+    <ClInclude Include="SourceCode\TimerUI.h">
+      <Filter>UI</Filter>
+    </ClInclude>
+    <ClInclude Include="Engine\UI.h">
       <Filter>UI</Filter>
     </ClInclude>
   </ItemGroup>
