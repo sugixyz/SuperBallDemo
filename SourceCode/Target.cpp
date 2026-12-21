@@ -49,6 +49,7 @@ void Target::OnCollision(const CollisionData& data)
 		EventBus* event = testScene->GetEvent();
 		event->Publish<EventId::ADD_SCORE>(SCORE);
 
-		KillMe();
+		//KillMe();
+		Disable();
 	}
 }

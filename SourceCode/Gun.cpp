@@ -15,15 +15,8 @@ Gun::~Gun()
 
 void Gun::Initialize()
 {
-	hModel_ = Model::Load("GunDemo.fbx");
+	hModel_ = Model::Load("Gun.fbx");
 	assert(hModel_ >= 0);
-
-	transform_.position_.x -= 0.1f;
-	transform_.position_.z += 0.4f;
-
-	transform_.rotate_.x -= 20;
-	//transform_.rotate_.x -= 0;
-
 	SetDynamic();
 
 	ballPool_.InitializePool<Ball>(this, BALL_COUNT);

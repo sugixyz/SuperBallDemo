@@ -50,6 +50,7 @@ void Fighter::Initialize()
 	SetDynamic();
 
 	gun_ = Instantiate<Gun>(this);
+	gun_->SetPosition(GUN_OFFSET);
 
 	camPitch_ = TPS_CAM_PITCH;
 }

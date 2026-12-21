@@ -79,6 +79,9 @@ private:
 	//コライダーのサイズ
 	static constexpr XMFLOAT3 COL_SIZE = { 0.4f,1.0f,0.4f };
 
+	//銃の位置
+	static constexpr XMFLOAT3 GUN_OFFSET = { -0.3f,0.8f,0.2f };
+
 	//移動速度
 	static constexpr float MOVE_SPEED = 4.5f;
 	//ジャンプ速度
