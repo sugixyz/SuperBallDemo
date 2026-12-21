@@ -120,8 +120,8 @@ void Fighter::Move(const FighterInput& input)
 void Fighter::Rotate(const FighterInput& input)
 {
 	XMFLOAT2 rotateInput = input.rotateInput;
-	if (rotateInput.x < 0.0f)transform_.rotate_.y--;
-	else if (rotateInput.x > 0.0f)transform_.rotate_.y++;
+
+	transform_.rotate_.y += rotateInput.x;
 }
 
 void Fighter::Shoot(const FighterInput& input)
@@ -138,8 +138,10 @@ void Fighter::UpdateCamera(const FighterInput& input)
 	if (!input.isCameraOwner)return;
 	//カメラのピッチ変更
 	XMFLOAT2 cameraInput = input.cameraInput;
-	if (cameraInput.y < 0.0f)camPitch_--;
-	else if (cameraInput.y > 0.0f)camPitch_++;
+	camPitch_ += cameraInput.y;
+
+	gun_->SetRotateX(camPitch_);
+
 	Clamp(camPitch_, TPS_CAM_PITCH_MIN, TPS_CAM_PITCH_MAX);
 
 	XMVECTOR pos = XMLoadFloat3(&transform_.position_); // プレイヤーの位置

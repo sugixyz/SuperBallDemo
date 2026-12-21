@@ -94,6 +94,6 @@ private:
 	//カメラのX軸角度（ピッチ）
 	static constexpr float TPS_CAM_PITCH = 30.0f;
 	//カメラのX軸角度の制限
-	static constexpr float TPS_CAM_PITCH_MIN = 0.0f;
+	static constexpr float TPS_CAM_PITCH_MIN = -30.0f;
 	static constexpr float TPS_CAM_PITCH_MAX = 60.0f;
 };

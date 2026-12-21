@@ -18,5 +18,5 @@ private:
 	//マウス感度
 	static constexpr float MOUSE_SENSITIVITY = 0.3f;
 	//マウスの閾値
-	static constexpr float MOUSE_THRESHOLD = 0.1f;
+	static constexpr float MOUSE_THRESHOLD = 0.2f;
 };
