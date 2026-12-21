@@ -247,7 +247,12 @@ LRESULT CALLBACK WndProc(HWND hWnd, UINT msg, WPARAM wParam, LPARAM lParam)
 	{
 	//ウィンドウを閉じた
 	case WM_DESTROY:
+		Input::SetCursorLock(false);
 		PostQuitMessage(0);	//プログラム終了
+		return 0;
+
+	case WM_ACTIVATE:
+		Input::OnWindowActivate(LOWORD(wParam) != WA_INACTIVE);
 		return 0;
 
 	//マウスが動いた

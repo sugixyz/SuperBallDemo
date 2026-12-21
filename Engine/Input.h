@@ -50,6 +50,14 @@ namespace Input
 
 
 	///////////////////////////　マウス　//////////////////////////////////
+	
+	POINT GetClientCenterScreen();
+	void SetCursorVisible(bool visible);
+	void ApplyCursorClip(bool lock);
+	void SetCursorLock(bool lock);
+	bool IsCursorLocked();
+	void OnWindowActivate(bool active);
+
 	//マウスのボタンが押されているか調べる
 	//引数：buttonCode	調べたいボタンの番号
 	//戻値：押されていればtrue
