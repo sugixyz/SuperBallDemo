@@ -173,6 +173,10 @@
     <ClCompile Include="SourceCode\ScoreUI.cpp">
       <Filter>UI</Filter>
     </ClCompile>
+    <ClCompile Include="SourceCode\TargetSpawner.cpp">
+      <Filter>Other</Filter>
+    </ClCompile>
+    <ClCompile Include="SourceCode\TargetLoader.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Engine\BoxCollider.h">
@@ -336,6 +340,12 @@
     </ClInclude>
     <ClInclude Include="SourceCode\ScoreUI.h">
       <Filter>UI</Filter>
+    </ClInclude>
+    <ClInclude Include="SourceCode\TargetSpawner.h">
+      <Filter>Other</Filter>
+    </ClInclude>
+    <ClInclude Include="SourceCode\TargetLoader.h">
+      <Filter>Other</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>

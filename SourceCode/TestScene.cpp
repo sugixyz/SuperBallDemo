@@ -3,8 +3,8 @@
 #include"PlayerController.h"
 #include"AutoController.h"
 #include"ObjectSpawner.h"
+#include"TargetSpawner.h"
 #include"../Engine/SceneManager.h"
-#include"Target.h"
 
 #include"../Engine/EventBus.h"
 #include"../Engine/Canvas.h"
@@ -18,7 +18,8 @@ TestScene::TestScene(GameObject * parent)
 	event_(nullptr),
 	timer_(0.0f),
 	prevTimer_(0.0f),
-	score_(0)
+	score_(0),
+	targetPool_()
 {
 }
 
@@ -34,12 +35,12 @@ void TestScene::Initialize()
 	Fighter* fighter = Instantiate<Fighter>(this);
 	fighter->SetController(new PlayerController());
 
-	ObjectSpawner spawner = ObjectSpawner();
-	spawner.SetObjectParent(this);
-	spawner.SpawnObject();
+	ObjectSpawner objSpawner = ObjectSpawner();
+	objSpawner.SpawnObject(this);
 
-	Target* target = Instantiate<Target>(this);
-	target->SetPosition(0.0f, 2.0f, 0.0f);
+	targetPool_ = ObjectPool();
+	TargetSpawner tagSpawner = TargetSpawner();
+	tagSpawner.SpawnTarget(this,targetPool_);
 
 	event_->Subscribe<EventId::ADD_SCORE>(
 		[this](int value) 
@@ -52,10 +53,13 @@ void TestScene::Initialize()
 //更新
 void TestScene::Update()
 {
+	prevTimer_ = timer_;
 	timer_ -= Timer::GetDeltaTime();
 	if (static_cast<int>(timer_) != static_cast<int>(prevTimer_))
 	{
 		event_->Publish<EventId::TIMER_UPDATED>(static_cast<int>(timer_));
+
+		targetPool_.Acquired();
 	}
 }
 

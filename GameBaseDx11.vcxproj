@@ -167,6 +167,8 @@
     <ClCompile Include="SourceCode\PlayerController.cpp" />
     <ClCompile Include="SourceCode\ScoreUI.cpp" />
     <ClCompile Include="SourceCode\Target.cpp" />
+    <ClCompile Include="SourceCode\TargetLoader.cpp" />
+    <ClCompile Include="SourceCode\TargetSpawner.cpp" />
     <ClCompile Include="SourceCode\TestScene.cpp" />
     <ClCompile Include="SourceCode\TimerUI.cpp" />
   </ItemGroup>
@@ -223,6 +225,8 @@
     <ClInclude Include="SourceCode\PlayerController.h" />
     <ClInclude Include="SourceCode\ScoreUI.h" />
     <ClInclude Include="SourceCode\Target.h" />
+    <ClInclude Include="SourceCode\TargetLoader.h" />
+    <ClInclude Include="SourceCode\TargetSpawner.h" />
     <ClInclude Include="SourceCode\TestScene.h" />
     <ClInclude Include="SourceCode\TimerUI.h" />
   </ItemGroup>

@@ -1,5 +1,6 @@
 ﻿#pragma once
 #include "../Engine/GameObject.h"
+#include"ObjectPool.h"
 
 class EventBus;
 
@@ -24,10 +25,15 @@ private:
 	void InitializeUI();
 	void AddScore(int value);
 private:
+	//タイマー
 	float prevTimer_;
 	float timer_;
-	EventBus* event_;
+	//スコア
 	int score_;
+	//イベントバスのポインタ
+	EventBus* event_;
+	//的のオブジェクトプール
+	ObjectPool targetPool_;
 private:
 	static constexpr float PLAY_TIME = 60.0f;
 };
