@@ -19,7 +19,8 @@ void Gun::Initialize()
 	assert(hModel_ >= 0);
 	SetDynamic();
 
-	ballPool_.InitializePool<Ball>(this, BALL_COUNT);
+	GameObject* parent = FindObject("TestScene");
+	ballPool_.InitializePool<Ball>(parent, BALL_COUNT);
 }
 
 void Gun::Update()

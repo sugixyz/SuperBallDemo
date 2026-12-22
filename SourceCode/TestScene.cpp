@@ -19,7 +19,7 @@ TestScene::TestScene(GameObject * parent)
 	timer_(0.0f),
 	prevTimer_(0.0f),
 	score_(0),
-	targetPool_()
+	tagSpawner(nullptr)
 {
 }
 
@@ -38,9 +38,8 @@ void TestScene::Initialize()
 	ObjectSpawner objSpawner = ObjectSpawner();
 	objSpawner.SpawnObject(this);
 
-	targetPool_ = ObjectPool();
-	TargetSpawner tagSpawner = TargetSpawner();
-	tagSpawner.SpawnTarget(this,targetPool_);
+	tagSpawner = new TargetSpawner();
+	tagSpawner->Initialize(this);
 
 	event_->Subscribe<EventId::ADD_SCORE>(
 		[this](int value) 
@@ -59,7 +58,7 @@ void TestScene::Update()
 	{
 		event_->Publish<EventId::TIMER_UPDATED>(static_cast<int>(timer_));
 
-		targetPool_.Acquired();
+		tagSpawner->SpawnTarget();
 	}
 }
 

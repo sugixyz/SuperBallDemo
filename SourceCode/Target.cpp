@@ -2,6 +2,7 @@
 #include"../Engine/Model.h"
 #include"TestScene.h"
 #include"../Engine/EventBus.h"
+#include"MoveComponent.h"
 
 Target::Target(GameObject* parent)
 	:GameObject(parent,"Target"),
@@ -21,10 +22,23 @@ void Target::Initialize()
 	CollisionFilter filter = CollisionFilter(CollisionLayer::TARGET);
 	SphereCollider* col = new SphereCollider(COL_OFFSET, COL_RADIUS, filter);
 	AddCollider(col);
+
+	move_ = new MoveComponent();
+	move_->DisableGravity();
+	move_->SetSpeed(MOVE_SPEED);
+	move_->SetDirection(XMFLOAT3(0, 1, 0));
+
+	SetDynamic();
 }
 
 void Target::Update()
 {
+	transform_.position_ = move_->Move(transform_);
+
+	if (transform_.position_.y > HEIGHT_LIMIT)
+	{
+		Disable();
+	}
 }
 
 void Target::Draw()

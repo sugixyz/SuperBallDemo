@@ -27,7 +27,6 @@ void Ball::Initialize()
 	AddCollider(col);
 
 	move_ = new MoveComponent();
-	assert(move_ != nullptr);
 
 	SetDynamic();
 

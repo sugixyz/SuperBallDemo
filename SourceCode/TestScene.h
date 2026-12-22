@@ -1,8 +1,8 @@
 ﻿#pragma once
 #include "../Engine/GameObject.h"
-#include"ObjectPool.h"
 
 class EventBus;
+class TargetSpawner;
 
 //テストシーンを管理するクラス
 class TestScene : public GameObject
@@ -32,8 +32,7 @@ private:
 	int score_;
 	//イベントバスのポインタ
 	EventBus* event_;
-	//的のオブジェクトプール
-	ObjectPool targetPool_;
+	TargetSpawner* tagSpawner;
 private:
 	static constexpr float PLAY_TIME = 60.0f;
 };

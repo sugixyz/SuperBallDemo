@@ -1,15 +1,13 @@
 #include "ObjectPool.h"
 
 ObjectPool::ObjectPool()
-	:owner_(nullptr),
-	lastAcquiredIndex_(-1)
+	:lastAcquiredIndex_(-1)
 {
 	pool_.clear();
 }
 
 ObjectPool::~ObjectPool()
 {
-	owner_ = nullptr;
 	pool_.clear();
 }
 

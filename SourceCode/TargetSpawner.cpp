@@ -1,28 +1,36 @@
 #include "TargetSpawner.h"
 #include"Target.h"
-#include"ObjectPool.h"
 #include"TargetLoader.h"
+#include<cmath>
 
 TargetSpawner::TargetSpawner()
-{}
+    :targetPool_()
+{
+    posList_.clear();
+}
 
 TargetSpawner::~TargetSpawner()
 {}
 
-bool TargetSpawner::SpawnTarget(GameObject * parent, ObjectPool & pool)
+bool TargetSpawner::SpawnTarget()
 {
+    int size = posList_.size();
+    int random = rand() % size;
+    XMFLOAT3 pos = posList_[random];
+
+    GameObject* target = targetPool_.Acquired();
+    target->SetPosition(pos);
+
+    return true;
+}
+
+void TargetSpawner::Initialize(GameObject* parent)
+{
+    targetPool_ = ObjectPool();
+    targetPool_.InitializePool<Target>(parent, POOL_COUNT);
+
+
     const std::string filename = "targetData.csv";
-
     TargetLoader loader = TargetLoader();
-    std::vector<XMFLOAT3> spawnDatas = loader.Load(filename);
-
-    pool.InitializePool<Target>(parent, 0);
-    for (XMFLOAT3 data : spawnDatas)
-    {
-        Target* target = Instantiate<Target>(parent);
-        target->SetPosition(data);
-        pool.Register(target);
-    }
-
-    return false;
+    posList_ = loader.Load(filename);
 }
