@@ -165,12 +165,16 @@
     <ClCompile Include="SourceCode\ObjectSpawner.cpp" />
     <ClCompile Include="SourceCode\Obstacle.cpp" />
     <ClCompile Include="SourceCode\PlayerController.cpp" />
+    <ClCompile Include="SourceCode\ResultScene.cpp" />
+    <ClCompile Include="SourceCode\ResultUI.cpp" />
     <ClCompile Include="SourceCode\ScoreUI.cpp" />
     <ClCompile Include="SourceCode\Target.cpp" />
     <ClCompile Include="SourceCode\TargetLoader.cpp" />
     <ClCompile Include="SourceCode\TargetSpawner.cpp" />
     <ClCompile Include="SourceCode\TestScene.cpp" />
     <ClCompile Include="SourceCode\TimerUI.cpp" />
+    <ClCompile Include="SourceCode\TitleScene.cpp" />
+    <ClCompile Include="SourceCode\TitleUI.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Engine\Audio.h" />
@@ -212,6 +216,7 @@
     <ClInclude Include="SourceCode\Ball.h" />
     <ClInclude Include="SourceCode\Component.h" />
     <ClInclude Include="SourceCode\Controller.h" />
+    <ClInclude Include="SourceCode\DataHolder.h" />
     <ClInclude Include="SourceCode\Fighter.h" />
     <ClInclude Include="SourceCode\FighterInput.h" />
     <ClInclude Include="SourceCode\Gun.h" />
@@ -223,12 +228,16 @@
     <ClInclude Include="SourceCode\ObjectSpawner.h" />
     <ClInclude Include="SourceCode\Obstacle.h" />
     <ClInclude Include="SourceCode\PlayerController.h" />
+    <ClInclude Include="SourceCode\ResultScene.h" />
+    <ClInclude Include="SourceCode\ResultUI.h" />
     <ClInclude Include="SourceCode\ScoreUI.h" />
     <ClInclude Include="SourceCode\Target.h" />
     <ClInclude Include="SourceCode\TargetLoader.h" />
     <ClInclude Include="SourceCode\TargetSpawner.h" />
     <ClInclude Include="SourceCode\TestScene.h" />
     <ClInclude Include="SourceCode\TimerUI.h" />
+    <ClInclude Include="SourceCode\TitleScene.h" />
+    <ClInclude Include="SourceCode\TitleUI.h" />
   </ItemGroup>
   <ItemGroup>
     <FxCompile Include="Assets\Shader\BillBoard.hlsl">

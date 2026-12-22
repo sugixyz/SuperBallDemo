@@ -176,7 +176,21 @@
     <ClCompile Include="SourceCode\TargetSpawner.cpp">
       <Filter>Other</Filter>
     </ClCompile>
-    <ClCompile Include="SourceCode\TargetLoader.cpp" />
+    <ClCompile Include="SourceCode\TargetLoader.cpp">
+      <Filter>Other</Filter>
+    </ClCompile>
+    <ClCompile Include="SourceCode\TitleScene.cpp">
+      <Filter>Scene</Filter>
+    </ClCompile>
+    <ClCompile Include="SourceCode\TitleUI.cpp">
+      <Filter>UI</Filter>
+    </ClCompile>
+    <ClCompile Include="SourceCode\ResultScene.cpp">
+      <Filter>Scene</Filter>
+    </ClCompile>
+    <ClCompile Include="SourceCode\ResultUI.cpp">
+      <Filter>UI</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Engine\BoxCollider.h">
@@ -345,6 +359,21 @@
       <Filter>Other</Filter>
     </ClInclude>
     <ClInclude Include="SourceCode\TargetLoader.h">
+      <Filter>Other</Filter>
+    </ClInclude>
+    <ClInclude Include="SourceCode\TitleScene.h">
+      <Filter>Scene</Filter>
+    </ClInclude>
+    <ClInclude Include="SourceCode\TitleUI.h">
+      <Filter>UI</Filter>
+    </ClInclude>
+    <ClInclude Include="SourceCode\ResultScene.h">
+      <Filter>Scene</Filter>
+    </ClInclude>
+    <ClInclude Include="SourceCode\ResultUI.h">
+      <Filter>UI</Filter>
+    </ClInclude>
+    <ClInclude Include="SourceCode\DataHolder.h">
       <Filter>Other</Filter>
     </ClInclude>
   </ItemGroup>

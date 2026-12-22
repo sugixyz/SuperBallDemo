@@ -34,5 +34,5 @@ private:
 	EventBus* event_;
 	TargetSpawner* tagSpawner;
 private:
-	static constexpr float PLAY_TIME = 60.0f;
+	static constexpr float PLAY_TIME = 10.0f;
 };

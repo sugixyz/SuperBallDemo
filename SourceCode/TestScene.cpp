@@ -11,6 +11,9 @@
 #include"TimerUI.h"
 #include"ScoreUI.h"
 #include"../Engine/Timer.h"
+#include"../Engine/Input.h"
+
+#include"DataHolder.h"
 
 //コンストラクタ
 TestScene::TestScene(GameObject * parent)
@@ -26,6 +29,8 @@ TestScene::TestScene(GameObject * parent)
 //初期化
 void TestScene::Initialize()
 {
+	Input::SetCursorLock(true);
+
 	event_ = new EventBus();
 	timer_ = PLAY_TIME + 1;
 	prevTimer_ = timer_;
@@ -54,12 +59,21 @@ void TestScene::Update()
 {
 	prevTimer_ = timer_;
 	timer_ -= Timer::GetDeltaTime();
-	if (static_cast<int>(timer_) != static_cast<int>(prevTimer_))
+
+	if (timer_ <= 0.0f)
+	{
+		SceneManager* sceneManager = dynamic_cast<SceneManager*>(GetParent());
+		sceneManager->ChangeScene(SCENE_ID_RESULT);
+
+		DataHolder::score = score_;
+	}
+	else if (static_cast<int>(timer_) != static_cast<int>(prevTimer_))
 	{
 		event_->Publish<EventId::TIMER_UPDATED>(static_cast<int>(timer_));
 
 		tagSpawner->SpawnTarget();
 	}
+
 }
 
 //描画
