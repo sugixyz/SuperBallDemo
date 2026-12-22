@@ -252,6 +252,7 @@ LRESULT CALLBACK WndProc(HWND hWnd, UINT msg, WPARAM wParam, LPARAM lParam)
 		return 0;
 
 	case WM_ACTIVATE:
+		Input::SetCursorLock(true);
 		Input::OnWindowActivate(LOWORD(wParam) != WA_INACTIVE);
 		return 0;
 
