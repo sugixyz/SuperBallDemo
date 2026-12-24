@@ -35,8 +35,6 @@ void CollisionManager::UpdateCollisions()
 {
     std::vector<Collider*> colliders;
 
-    int count = 0;
-
     //全コライダーの中心座標を更新
     for (auto col : colliders_)
     {
@@ -53,8 +51,6 @@ void CollisionManager::UpdateCollisions()
         Collider* colA = colliders[i];
         for (int j = i + 1; j < colliders.size(); j++)
         {
-            count++;
-
             //コライダーを取得
             Collider* colB = colliders[j];
 
@@ -94,9 +90,6 @@ void CollisionManager::UpdateCollisions()
             }
         }
     }
-
-    Debug::Log(count);
-    Debug::Log("\n");
 }
 
 void CollisionManager::DrawColliders()
