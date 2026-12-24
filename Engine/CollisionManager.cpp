@@ -68,7 +68,7 @@ void CollisionManager::UpdateCollisions()
             if (IsHitBroadPhase(colA, colB) == false)continue;
 
             //接触判定
-            CollisionData data = IsHit(colA, colB);
+            CollisionData data = Intersect(colA, colB);
             if (data.isHit)
             {
                 //各オブジェクトのコールバック
@@ -151,7 +151,7 @@ bool CollisionManager::IsHitBroadPhase(Collider* a, Collider* b)
     return (distSq < boundingRadius * boundingRadius);
 }
 
-CollisionData CollisionManager::IsHit(Collider* a, Collider* b)
+CollisionData CollisionManager::Intersect(Collider* a, Collider* b)
 {
     ColliderType typeA = a->GetColliderType();
     ColliderType typeB = b->GetColliderType();
@@ -160,28 +160,28 @@ CollisionData CollisionManager::IsHit(Collider* a, Collider* b)
 
     if (typeA == COLLIDER_BOX)
     {
-        if (typeB == COLLIDER_BOX)IsHitBoxVsBox(a, b,data);
-        else if (typeB == COLLIDER_CIRCLE)IsHitBoxVsSphere(a, b, data);
+        if (typeB == COLLIDER_BOX)IntersectBoxVsBox(a, b,data);
+        else if (typeB == COLLIDER_CIRCLE)IntersectBoxVsSphere(a, b, data);
         else
-        { IsHitOBBVsBox(b, a, data); data.normal = XMFLOAT3(-data.normal.x, -data.normal.y, -data.normal.z); }
+        { IntersectOBBVsBox(b, a, data); data.normal = XMFLOAT3(-data.normal.x, -data.normal.y, -data.normal.z); }
     }
     else if (typeA == COLLIDER_CIRCLE)
     {
-        if (typeB == COLLIDER_BOX) { IsHitBoxVsSphere(b, a, data); data.normal = XMFLOAT3(-data.normal.x, -data.normal.y, -data.normal.z); }
-        else if (typeB == COLLIDER_CIRCLE)IsHitSphereVsSphere(a, b, data);
-        else { IsHitOBBVsSphere(b, a, data); data.normal = XMFLOAT3(-data.normal.x, -data.normal.y, -data.normal.z); }
+        if (typeB == COLLIDER_BOX) { IntersectBoxVsSphere(b, a, data); data.normal = XMFLOAT3(-data.normal.x, -data.normal.y, -data.normal.z); }
+        else if (typeB == COLLIDER_CIRCLE)IntersectSphereVsSphere(a, b, data);
+        else { IntersectOBBVsSphere(b, a, data); data.normal = XMFLOAT3(-data.normal.x, -data.normal.y, -data.normal.z); }
     }
     else
     {
-        if (typeB == COLLIDER_BOX)IsHitOBBVsBox(a, b,data);
-        else if (typeB == COLLIDER_CIRCLE)IsHitOBBVsSphere(a, b, data);
-        else IsHitOBBVsOBB(a, b, data);
+        if (typeB == COLLIDER_BOX)IntersectOBBVsBox(a, b,data);
+        else if (typeB == COLLIDER_CIRCLE)IntersectOBBVsSphere(a, b, data);
+        else IntersectOBBVsOBB(a, b, data);
     }
 
     return data;
 }
 
-void CollisionManager::IsHitBoxVsBox(Collider* boxA, Collider* boxB, CollisionData& data)
+void CollisionManager::IntersectBoxVsBox(Collider* boxA, Collider* boxB, CollisionData& data)
 {
     XMFLOAT3 boxPosA = boxA->GetWorldCenter();
     XMFLOAT3 boxPosB = boxB->GetWorldCenter();
@@ -232,7 +232,7 @@ void CollisionManager::IsHitBoxVsBox(Collider* boxA, Collider* boxB, CollisionDa
     XMStoreFloat3(&data.contactPoint, contact);
 }
 
-void CollisionManager::IsHitBoxVsSphere(Collider* box, Collider* sphere, CollisionData& data)
+void CollisionManager::IntersectBoxVsSphere(Collider* box, Collider* sphere, CollisionData& data)
 {
     XMFLOAT3 spherePos = sphere->GetWorldCenter();
     XMFLOAT3 boxPos = box->GetWorldCenter();
@@ -288,7 +288,7 @@ void CollisionManager::IsHitBoxVsSphere(Collider* box, Collider* sphere, Collisi
     }
 }
 
-void CollisionManager::IsHitSphereVsSphere(Collider* sphereA, Collider* sphereB, CollisionData& data)
+void CollisionManager::IntersectSphereVsSphere(Collider* sphereA, Collider* sphereB, CollisionData& data)
 {
     XMFLOAT3 spherePosA = sphereA->GetWorldCenter();
     XMFLOAT3 spherePosB = sphereB->GetWorldCenter();
@@ -327,7 +327,7 @@ void CollisionManager::IsHitSphereVsSphere(Collider* sphereA, Collider* sphereB,
     }
 }
 
-void CollisionManager::IsHitOBBVsSphere(Collider* obb, Collider* sphere, CollisionData& data)
+void CollisionManager::IntersectOBBVsSphere(Collider* obb, Collider* sphere, CollisionData& data)
 {
     // OBBのローカル座標変換用の行列を取得
     GameObject* obbObj = obb->GetGameObject();
@@ -421,12 +421,12 @@ void CollisionManager::IsHitOBBVsSphere(Collider* obb, Collider* sphere, Collisi
     }
 }
 
-void CollisionManager::IsHitOBBVsBox(Collider* obb, Collider* box, CollisionData& data)
+void CollisionManager::IntersectOBBVsBox(Collider* obb, Collider* box, CollisionData& data)
 {
-    IsHitOBBVsOBB(obb, box, data);
+    IntersectOBBVsOBB(obb, box, data);
 }
 
-void CollisionManager::IsHitOBBVsOBB(Collider* obbA, Collider* obbB, CollisionData& data)
+void CollisionManager::IntersectOBBVsOBB(Collider* obbA, Collider* obbB, CollisionData& data)
 {
     GameObject* obbObjA = obbA->GetGameObject();
     GameObject* obbObjB = obbB->GetGameObject();
@@ -575,3 +575,51 @@ void CollisionManager::IsHitOBBVsOBB(Collider* obbA, Collider* obbB, CollisionDa
     XMVECTOR contact = cA + (T * 0.5f);
     XMStoreFloat3(&data.contactPoint, contact);
 }
+
+CollisionData CollisionManager::RayCast(XMFLOAT3 start, XMFLOAT3 end, uint32_t mask)
+{
+    CollisionData data;
+    std::vector<Collider*> colliders;
+
+    //全コライダーの中心座標を更新
+    for (auto col : colliders_)
+    {
+        GameObject* obj = col->GetGameObject();
+        if (obj->IsDisable())continue;
+        col->UpdateWorldCenter();
+        colliders.push_back(col);
+    }
+
+    for (Collider* col : colliders)
+    {
+        //個別のマスクのチェック
+        CollisionFilter filter = col->GetCollisionFilter();
+        if ((mask & LayerBit(filter.layer)) == 0)continue;
+
+        //レイキャスト
+        ColliderType type = col->GetColliderType();
+        switch (type)
+        {
+        case COLLIDER_BOX:
+            RayCastAABB(start, end, data);
+            break;
+        case COLLIDER_CIRCLE:
+            RayCastSphere(start, end, data);
+            break;
+        case COLLIDER_OBB:
+            RayCastOBB(start, end, data);
+            break;
+        }
+    }
+
+    return data;
+}
+
+void CollisionManager::RayCastSphere(XMFLOAT3 start, XMFLOAT3 end, CollisionData& data)
+{}
+
+void CollisionManager::RayCastAABB(XMFLOAT3 start, XMFLOAT3 end, CollisionData & data)
+{}
+
+void CollisionManager::RayCastOBB(XMFLOAT3 start, XMFLOAT3 end, CollisionData & data)
+{}
