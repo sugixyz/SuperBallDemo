@@ -576,50 +576,101 @@ void CollisionManager::IntersectOBBVsOBB(Collider* obbA, Collider* obbB, Collisi
     XMStoreFloat3(&data.contactPoint, contact);
 }
 
-CollisionData CollisionManager::RayCast(XMFLOAT3 start, XMFLOAT3 end, uint32_t mask)
+void CollisionManager::RayCast(RayCastData& data, uint32_t mask)
 {
-    CollisionData data;
-    std::vector<Collider*> colliders;
+    data.isHit = false;
 
-    //全コライダーの中心座標を更新
-    for (auto col : colliders_)
-    {
-        GameObject* obj = col->GetGameObject();
-        if (obj->IsDisable())continue;
-        col->UpdateWorldCenter();
-        colliders.push_back(col);
-    }
-
-    for (Collider* col : colliders)
+    for (Collider* col : colliders_)
     {
         //個別のマスクのチェック
         CollisionFilter filter = col->GetCollisionFilter();
         if ((mask & LayerBit(filter.layer)) == 0)continue;
+
+        //オブジェクトが無効かどうか
+        GameObject* obj = col->GetGameObject();
+        if (obj == nullptr)continue;
+        if (obj->IsDisable())continue;
+
+        //ブロードフェーズ
+        if (not RayCastBroadPhase(data, col))continue;
 
         //レイキャスト
         ColliderType type = col->GetColliderType();
         switch (type)
         {
         case COLLIDER_BOX:
-            RayCastAABB(start, end, data);
+            RayCastAABB(data, col);
             break;
         case COLLIDER_CIRCLE:
-            RayCastSphere(start, end, data);
+            RayCastSphere(data, col);
             break;
         case COLLIDER_OBB:
-            RayCastOBB(start, end, data);
+            RayCastOBB(data, col);
             break;
         }
     }
-
-    return data;
 }
 
-void CollisionManager::RayCastSphere(XMFLOAT3 start, XMFLOAT3 end, CollisionData& data)
+bool CollisionManager::RayCastBroadPhase(const RayCastData& data, Collider* col)
+{
+    const float radius = col->GetBoundingRadius();
+    //半径がないならナローフェーズに任せる
+    if (radius <= 0.0f)return true;
+
+    const XMVECTOR origin = XMLoadFloat3(&data.start);
+    const XMVECTOR dir = XMVector3Normalize(XMLoadFloat3(&data.dir));
+    const XMVECTOR center = XMLoadFloat3(&col->GetWorldCenter());
+
+    //始点から球中心へのベクトル
+    const XMVECTOR delta = origin - center;
+
+    //球の内側に始点があるかどうか
+    const float distSq = XMVectorGetX(XMVector3LengthSq(delta));
+    if (distSq <= radius * radius)return true;
+
+    //レイ上の最近点までの距離
+    const float t = -XMVectorGetX(XMVector3Dot(delta, dir));
+    if (t < 0.0f || t > data.dist + radius)return false;
+
+    //球中心からレイまでの最短距離の2乗で比較
+    const XMVECTOR closest = origin + dir * t;
+    const float closestDistSq = XMVectorGetX(XMVector3LengthSq(closest - center));
+    return closestDistSq <= radius * radius;
+}
+
+void CollisionManager::RayCastSphere(RayCastData& data, Collider* col)
+{
+    const XMVECTOR origin = XMLoadFloat3(&data.start);
+    const XMVECTOR dir = XMVector3Normalize(XMLoadFloat3(&data.dir));
+    const XMVECTOR center = XMLoadFloat3(&col->GetWorldCenter());
+
+    const float radius = col->GetSize().x;
+    if (radius <= 0.0f)return;
+
+    const XMVECTOR delta = origin - center;
+    const float b = XMVectorGetX(XMVector3Dot(delta, dir));
+    const float c = XMVectorGetX(XMVector3Dot(delta, delta)) - radius * radius;
+    const float disc = b * b - c;
+    if (disc < 0.0f)return;
+
+    const float sqrtDisc = sqrtf(disc);
+    float dist = -b - sqrtDisc;
+    if (dist < 0.0f)dist - b + sqrtDisc;
+
+    if (dist < 0.0f || dist >= data.dist)return;
+
+    const XMVECTOR hitPos = origin + dir * dist;
+    const XMVECTOR diff = hitPos - center;
+    const float lengthSq = XMVectorGetX(XMVector3Dot(diff, diff));
+    const XMVECTOR normal = (lengthSq > 1e-6f) ? XMVector3Normalize(diff) : -dir;
+
+    data.isHit = true;
+    data.dist = dist;
+    XMStoreFloat3(&data.normal, normal);
+}
+
+void CollisionManager::RayCastAABB(RayCastData& data, Collider* col)
 {}
 
-void CollisionManager::RayCastAABB(XMFLOAT3 start, XMFLOAT3 end, CollisionData & data)
-{}
-
-void CollisionManager::RayCastOBB(XMFLOAT3 start, XMFLOAT3 end, CollisionData & data)
+void CollisionManager::RayCastOBB(RayCastData& data, Collider* col)
 {}

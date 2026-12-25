@@ -1,62 +1,51 @@
-#pragma once
+ï»¿#pragma once
 #include <d3d11.h>
 #include <fbxsdk.h>
 #include <vector>
 #include <string>
 #include "Transform.h"
+#include"RayCastData.h"
 
 class FbxParts;
 
-//ƒŒƒCƒLƒƒƒXƒg—p\‘¢‘Ì
-struct RayCastData
-{
-	XMFLOAT3	start;	//ƒŒƒC”­ŽËˆÊ’u
-	XMFLOAT3	dir;	//ƒŒƒC‚ÌŒü‚«ƒxƒNƒgƒ‹
-	float       dist;	//Õ“Ë“_‚Ü‚Å‚Ì‹——£
-	BOOL        hit;	//ƒŒƒC‚ª“–‚½‚Á‚½‚©
-	XMFLOAT3 normal;	//–@ü
-
-	RayCastData() { dist = 99999.0f; }
-};
-
 //-----------------------------------------------------------
-//@FBXƒtƒ@ƒCƒ‹‚ðˆµ‚¤ƒNƒ‰ƒX
-//@‚Ù‚Æ‚ñ‚Ç‚Ìˆ—‚ÍŠeƒp[ƒc‚²‚Æ‚ÉFbxPartsƒNƒ‰ƒX‚Ås‚¤
+//ã€€FBXãƒ•ã‚¡ã‚¤ãƒ«ã‚’æ‰±ã†ã‚¯ãƒ©ã‚¹
+//ã€€ã»ã¨ã‚“ã©ã®å‡¦ç†ã¯å„ãƒ‘ãƒ¼ãƒ„ã”ã¨ã«FbxPartsã‚¯ãƒ©ã‚¹ã§è¡Œã†
 //-----------------------------------------------------------
 class Fbx
 {
-	//FbxPartƒNƒ‰ƒX‚ðƒtƒŒƒ“ƒhƒNƒ‰ƒX‚É‚·‚é
-	//FbxPart‚Ìprivate‚ÈŠÖ”‚É‚àƒAƒNƒZƒX‰Â
+	//FbxPartã‚¯ãƒ©ã‚¹ã‚’ãƒ•ãƒ¬ãƒ³ãƒ‰ã‚¯ãƒ©ã‚¹ã«ã™ã‚‹
+	//FbxPartã®privateãªé–¢æ•°ã«ã‚‚ã‚¢ã‚¯ã‚»ã‚¹å¯
 	friend class FbxParts;
 
 
 
-	//ƒ‚ƒfƒ‹‚ÌŠeƒp[ƒci•¡”‚ ‚é‚©‚àj
+	//ãƒ¢ãƒ‡ãƒ«ã®å„ãƒ‘ãƒ¼ãƒ„ï¼ˆè¤‡æ•°ã‚ã‚‹ã‹ã‚‚ï¼‰
 	std::vector<FbxParts*>	parts_;
 
-	//FBXƒtƒ@ƒCƒ‹‚ðˆµ‚¤‹@”\‚Ì–{‘Ì
+	//FBXãƒ•ã‚¡ã‚¤ãƒ«ã‚’æ‰±ã†æ©Ÿèƒ½ã®æœ¬ä½“
 	FbxManager* pFbxManager_;
 
-	//FBXƒtƒ@ƒCƒ‹‚ÌƒV[ƒ“iMaya‚Åì‚Á‚½‚·‚×‚Ä‚Ì•¨‘Ìj‚ðˆµ‚¤
+	//FBXãƒ•ã‚¡ã‚¤ãƒ«ã®ã‚·ãƒ¼ãƒ³ï¼ˆMayaã§ä½œã£ãŸã™ã¹ã¦ã®ç‰©ä½“ï¼‰ã‚’æ‰±ã†
 	FbxScene*	pFbxScene_;
 
 
-	// ƒAƒjƒ[ƒVƒ‡ƒ“‚ÌƒtƒŒ[ƒ€ƒŒ[ƒg
+	// ã‚¢ãƒ‹ãƒ¡ãƒ¼ã‚·ãƒ§ãƒ³ã®ãƒ•ãƒ¬ãƒ¼ãƒ ãƒ¬ãƒ¼ãƒˆ
 	FbxTime::EMode	_frameRate;
 
-	//ƒAƒjƒ[ƒVƒ‡ƒ“‘¬“x
+	//ã‚¢ãƒ‹ãƒ¡ãƒ¼ã‚·ãƒ§ãƒ³é€Ÿåº¦
 	float			_animSpeed;
 
-	//ƒAƒjƒ[ƒVƒ‡ƒ“‚ÌÅ‰‚ÆÅŒã‚ÌƒtƒŒ[ƒ€
+	//ã‚¢ãƒ‹ãƒ¡ãƒ¼ã‚·ãƒ§ãƒ³ã®æœ€åˆã¨æœ€å¾Œã®ãƒ•ãƒ¬ãƒ¼ãƒ 
 	int _startFrame, _endFrame;
 
 
 
 
 
-	//ƒm[ƒh‚Ì’†g‚ð’²‚×‚é
-	//ˆø”FpNode		’²‚×‚éƒm[ƒh
-	//ˆø”FpPartsList	ƒp[ƒc‚ÌƒŠƒXƒg
+	//ãƒŽãƒ¼ãƒ‰ã®ä¸­èº«ã‚’èª¿ã¹ã‚‹
+	//å¼•æ•°ï¼špNode		èª¿ã¹ã‚‹ãƒŽãƒ¼ãƒ‰
+	//å¼•æ•°ï¼špPartsList	ãƒ‘ãƒ¼ãƒ„ã®ãƒªã‚¹ãƒˆ
 	void CheckNode(FbxNode* pNode, std::vector<FbxParts*> *pPartsList);
 
 
@@ -66,25 +55,25 @@ public:
 	Fbx();
 	~Fbx();
 
-	//ƒ[ƒh
-	//ˆø”FfileName	ƒtƒ@ƒCƒ‹–¼
-	//–ß’lF¬Œ÷‚µ‚½‚©‚Ç‚¤‚©
+	//ãƒ­ãƒ¼ãƒ‰
+	//å¼•æ•°ï¼šfileName	ãƒ•ã‚¡ã‚¤ãƒ«å
+	//æˆ»å€¤ï¼šæˆåŠŸã—ãŸã‹ã©ã†ã‹
 	virtual HRESULT Load(std::string fileName);
 
-	//•`‰æ
-	//ˆø”FWorld	ƒ[ƒ‹ƒhs—ñ
+	//æç”»
+	//å¼•æ•°ï¼šWorld	ãƒ¯ãƒ¼ãƒ«ãƒ‰è¡Œåˆ—
 	void    Draw(Transform& transform, int frame);
 
-	//‰ð•ú
+	//è§£æ”¾
 	void    Release();
 
-	//”CˆÓ‚Ìƒ{[ƒ“‚ÌˆÊ’u‚ðŽæ“¾
-	//ˆø”FboneName	Žæ“¾‚µ‚½‚¢ƒ{[ƒ“‚ÌˆÊ’u
-	//–ß’lFƒ{[ƒ“‚ÌˆÊ’u
+	//ä»»æ„ã®ãƒœãƒ¼ãƒ³ã®ä½ç½®ã‚’å–å¾—
+	//å¼•æ•°ï¼šboneName	å–å¾—ã—ãŸã„ãƒœãƒ¼ãƒ³ã®ä½ç½®
+	//æˆ»å€¤ï¼šãƒœãƒ¼ãƒ³ã®ä½ç½®
 	XMFLOAT3 GetBonePosition(std::string boneName);
 
-	//ƒŒƒCƒLƒƒƒXƒgiƒŒƒC‚ð”ò‚Î‚µ‚Ä“–‚½‚è”»’èj
-	//ˆø”Fdata	•K—v‚È‚à‚Ì‚ð‚Ü‚Æ‚ß‚½ƒf[ƒ^
+	//ãƒ¬ã‚¤ã‚­ãƒ£ã‚¹ãƒˆï¼ˆãƒ¬ã‚¤ã‚’é£›ã°ã—ã¦å½“ãŸã‚Šåˆ¤å®šï¼‰
+	//å¼•æ•°ï¼šdata	å¿…è¦ãªã‚‚ã®ã‚’ã¾ã¨ã‚ãŸãƒ‡ãƒ¼ã‚¿
 	void RayCast(RayCastData *data);
 
 };

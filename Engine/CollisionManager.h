@@ -1,14 +1,12 @@
 ﻿#pragma once
 #include"CollisionMatrix.h"
 #include"CollisionData.h"
+#include"RayCastData.h"
 #include<vector>
-#include <DirectXMath.h>
 #include <cstdint>
 
 class CollisionFilter;
 class Collider;
-
-using namespace DirectX;
 
 class CollisionManager
 {
@@ -58,14 +56,11 @@ public:
 	void ReleaseColliders();
 
 	/// <summary>
-	/// レイキャストクエリ
+	/// レイキャスト
 	/// </summary>
-	/// <param name="start">始点</param>
-	/// <param name="end">終点</param>
-	/// <param name="mask">レイヤーマスク</param>
-	/// <returns>接触情報</returns>
-	CollisionData RayCast(XMFLOAT3 start,XMFLOAT3 end,uint32_t mask);
-
+	/// <param name="data">レイキャスト用のデータ</param>
+	/// <param name="mask">接触対象のマスク</param>
+	void RayCast(RayCastData& data, uint32_t mask);
 private:
 	//コンストラクタ
 	CollisionManager();
@@ -106,12 +101,10 @@ private:
 	//引数：obbB	２つ目のOBB判定
 	void IntersectOBBVsOBB(Collider* obbA, Collider* obbB, CollisionData& data);
 
-	//球体に対するレイキャスト
-	void RayCastSphere(XMFLOAT3 start, XMFLOAT3 end, CollisionData& data);
-	//AABBに対するレイキャスト
-	void RayCastAABB(XMFLOAT3 start, XMFLOAT3 end, CollisionData& data);
-	//OBBに対するレイキャスト
-	void RayCastOBB(XMFLOAT3 start, XMFLOAT3 end, CollisionData& data);
+	bool RayCastBroadPhase(const RayCastData& data, Collider* col);
+	void RayCastSphere(RayCastData& data, Collider* col);
+	void RayCastAABB(RayCastData& data, Collider* col);
+	void RayCastOBB(RayCastData& data, Collider* col);
 private:
 	//コライダーマトリックス
 	CollisionMatrix collisionMatrix_;
