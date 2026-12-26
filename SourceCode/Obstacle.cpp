@@ -56,6 +56,7 @@ void Obstacle::SetObject(const ObjectData& data)
 	else
 	{
 		OBBCollider* col = new OBBCollider(COL_OFFSET, transform_.scale_, filter);
+		//BoxCollider* col = new BoxCollider(COL_OFFSET, transform_.scale_, filter);
 		AddCollider(col);
 	}
 

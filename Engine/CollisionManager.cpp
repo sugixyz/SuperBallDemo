@@ -619,7 +619,8 @@ bool CollisionManager::RayCastBroadPhase(const RayCastData& data, Collider* col)
 
     const XMVECTOR origin = XMLoadFloat3(&data.start);
     const XMVECTOR dir = XMVector3Normalize(XMLoadFloat3(&data.dir));
-    const XMVECTOR center = XMLoadFloat3(&col->GetWorldCenter());
+    XMFLOAT3 worldCenter = col->GetWorldCenter();
+    const XMVECTOR center = XMLoadFloat3(&worldCenter);
 
     //始点から球中心へのベクトル
     const XMVECTOR delta = origin - center;
@@ -629,11 +630,11 @@ bool CollisionManager::RayCastBroadPhase(const RayCastData& data, Collider* col)
     if (distSq <= radius * radius)return true;
 
     //レイ上の最近点までの距離
-    const float t = -XMVectorGetX(XMVector3Dot(delta, dir));
-    if (t < 0.0f || t > data.dist + radius)return false;
+    const float dist = -XMVectorGetX(XMVector3Dot(delta, dir));
+    if (dist < 0.0f || dist > data.dist + radius)return false;
 
     //球中心からレイまでの最短距離の2乗で比較
-    const XMVECTOR closest = origin + dir * t;
+    const XMVECTOR closest = origin + dir * dist;
     const float closestDistSq = XMVectorGetX(XMVector3LengthSq(closest - center));
     return closestDistSq <= radius * radius;
 }
@@ -642,7 +643,8 @@ void CollisionManager::RayCastSphere(RayCastData& data, Collider* col)
 {
     const XMVECTOR origin = XMLoadFloat3(&data.start);
     const XMVECTOR dir = XMVector3Normalize(XMLoadFloat3(&data.dir));
-    const XMVECTOR center = XMLoadFloat3(&col->GetWorldCenter());
+    XMFLOAT3 worldCenter = col->GetWorldCenter();
+    const XMVECTOR center = XMLoadFloat3(&worldCenter);
 
     const float radius = col->GetSize().x;
     if (radius <= 0.0f)return;
@@ -670,7 +672,187 @@ void CollisionManager::RayCastSphere(RayCastData& data, Collider* col)
 }
 
 void CollisionManager::RayCastAABB(RayCastData& data, Collider* col)
-{}
+{
+    const XMVECTOR origin = XMLoadFloat3(&data.start);
+    const XMVECTOR direction = XMVector3Normalize(XMLoadFloat3(&data.dir));
+    XMFLOAT3 worldCenter = col->GetWorldCenter();
+    const XMVECTOR center = XMLoadFloat3(&worldCenter);
+
+    const XMFLOAT3 size = col->GetSize();
+
+    const XMFLOAT3 minB
+    {
+        XMVectorGetX(center) - size.x * 0.5f,
+        XMVectorGetY(center) - size.y * 0.5f,
+        XMVectorGetZ(center) - size.z * 0.5f
+    };
+    const XMFLOAT3 maxB
+    {
+        XMVectorGetX(center) + size.x * 0.5f,
+        XMVectorGetY(center) + size.y * 0.5f,
+        XMVectorGetZ(center) + size.z * 0.5f
+    };
+
+    XMFLOAT3 o{}, d{};
+    XMStoreFloat3(&o, origin);
+    XMStoreFloat3(&d, direction);
+
+    const float org[3] = { o.x,o.y,o.z };
+    const float dir[3] = { d.x,d.y,d.z };
+    const float minArr[3] = { minB.x,minB.y,minB.z };
+    const float maxArr[3] = { maxB.x,maxB.y,maxB.z };
+
+    //スラブ法
+    float minDist = 0.0f;
+    float maxDist = data.dist;
+    int hitAxis = -1;
+    float hitSign = 0.0f;
+
+    for (int i = 0; i < 3; ++i)
+    {
+        if (fabsf(dir[i]) < 1e-6f)
+        {
+            if (org[i] < minArr[i] || org[i] > maxArr[i])return;
+        }
+        else
+        {
+            const float invD = 1.0f / dir[i];
+            float dist1 = (minArr[i] - org[i]) * invD;
+            float dist2 = (maxArr[i] - org[i]) * invD;
+            float sign = -1.0f;
+
+            if (dist1 > dist2)
+            {
+                std::swap(dist1, dist2);
+                sign = 1.0f;
+            }
+            if (dist1 > minDist)
+            {
+                minDist = dist1;
+                hitAxis = i;
+                hitSign = sign;
+            }
+            if (dist2 < maxDist)
+            {
+                maxDist = dist2;
+            }
+            if (minDist > maxDist)return;
+        }
+    }
+
+    if (minDist < 0.0f || minDist >= data.dist)return;
+
+    XMFLOAT3 normal{ 0.0f,0.0f,0.0f };
+    if (hitAxis == 0)normal.x = hitSign;
+    else if (hitAxis == 1)normal.y = hitSign;
+    else if (hitAxis == 2)normal.z = hitSign;
+    else normal = { -d.x,-d.y,-d.z };
+
+    data.isHit = true;
+    data.dist = minDist;
+    data.normal = normal;
+}
 
 void CollisionManager::RayCastOBB(RayCastData& data, Collider* col)
-{}
+{
+    GameObject* obj = col->GetGameObject();
+    if (obj == nullptr)return;
+
+    const XMVECTOR origin = XMLoadFloat3(&data.start);
+    const XMVECTOR direction = XMVector3Normalize(XMLoadFloat3(&data.dir));
+    XMFLOAT3 worldCenter = col->GetWorldCenter();
+    const XMVECTOR center = XMLoadFloat3(&worldCenter);
+
+    const XMFLOAT3 worldRotate = obj->GetWorldRotate();
+    //回転行列
+    XMMATRIX rotateX, rotateY, rotateZ;
+    rotateX = XMMatrixRotationX(XMConvertToRadians(worldRotate.x));
+    rotateY = XMMatrixRotationY(XMConvertToRadians(worldRotate.y));
+    rotateZ = XMMatrixRotationZ(XMConvertToRadians(worldRotate.z));
+    const XMMATRIX rotMat = rotateZ * rotateX * rotateY;
+    const XMMATRIX invRotMat = XMMatrixTranspose(rotMat);
+
+    //レイの始点と向きをOBBのローカル空間へ変換
+    const XMVECTOR localOrigin = XMVector3TransformNormal(origin - center, invRotMat);
+    const XMVECTOR localDirection = XMVector3Normalize(XMVector3TransformNormal(direction, invRotMat));
+
+    const XMFLOAT3 size = col->GetSize();
+
+    const XMFLOAT3 minB
+    {
+        -size.x * 0.5f,
+        -size.y * 0.5f,
+        -size.z * 0.5f
+    };
+    const XMFLOAT3 maxB
+    {
+        size.x * 0.5f,
+        size.y * 0.5f,
+        size.z * 0.5f
+    };
+
+    XMFLOAT3 o{}, d{};
+    XMStoreFloat3(&o, localOrigin);
+    XMStoreFloat3(&d, localDirection);
+
+    const float org[3] = { o.x, o.y, o.z };
+    const float dir[3] = { d.x, d.y, d.z };
+    const float minArr[3] = { minB.x, minB.y, minB.z };
+    const float maxArr[3] = { maxB.x, maxB.y, maxB.z };
+
+    //スラブ法
+    float minDist = 0.0f;
+    float maxDist = data.dist;
+    int hitAxis = -1;
+    float hitSign = 0.0f;
+
+    for (int i = 0; i < 3; ++i)
+    {
+        if (fabsf(dir[i]) < 1e-6f)
+        {
+            if (org[i] < minArr[i] || org[i] > maxArr[i])return;
+        }
+        else
+        {
+            const float invD = 1.0f / dir[i];
+            float dist1 = (minArr[i] - org[i]) * invD;
+            float dist2 = (maxArr[i] - org[i]) * invD;
+            float sign = -1.0f;
+
+            if (dist1 > dist2)
+            {
+                std::swap(dist1, dist2);
+                sign = 1.0f;
+            }
+            if (dist1 > minDist)
+            {
+                minDist = dist1;
+                hitAxis = i;
+                hitSign = sign;
+            }
+            if (dist2 < maxDist)
+            {
+                maxDist = dist2;
+            }
+            if (minDist > maxDist)return;
+        }
+    }
+
+    if (minDist < 0.0f || minDist >= data.dist)return;
+
+    XMFLOAT3 localNormal{ 0.0f, 0.0f, 0.0f };
+    if (hitAxis == 0)localNormal.x = hitSign;
+    else if (hitAxis == 1)localNormal.y = hitSign;
+    else if (hitAxis == 2)localNormal.z = hitSign;
+    else localNormal = { -d.x, -d.y, -d.z };
+
+    const XMVECTOR worldNormal = XMVector3Normalize(
+        XMVector3TransformNormal(XMLoadFloat3(&localNormal), rotMat));
+
+    XMFLOAT3 normal{ 0.0f, 0.0f, 0.0f };
+    XMStoreFloat3(&normal, worldNormal);
+
+    data.isHit = true;
+    data.dist = minDist;
+    data.normal = normal;
+}

@@ -1,12 +1,13 @@
 ﻿#include "Fighter.h"
 #include"../Engine/Model.h"
 #include"Controller.h"
-#include"../Engine/BoxCollider.h"
 #include"../Engine/OBBCollider.h"
+#include"../Engine/BoxCollider.h"
 #include"HealthComponent.h"
 #include"MoveComponent.h"
 #include"../Engine/Camera.h"
 #include"Gun.h"
+#include"../Engine/Collision.h"
 
 Fighter::Fighter(GameObject* parent)
 	:GameObject(parent, "Fighter"),
@@ -36,6 +37,7 @@ void Fighter::Initialize()
 
 	CollisionFilter filter = CollisionFilter(CollisionLayer::FIGHTER);
 	OBBCollider* col = new OBBCollider(COL_POS, COL_SIZE,filter);
+	//BoxCollider* col = new BoxCollider(COL_POS, COL_SIZE, filter);
 	AddCollider(col);
 
 	health_ = new HealthComponent();
@@ -175,19 +177,21 @@ void Fighter::UpdateTpsCam(XMFLOAT3 camRot, float dist, XMVECTOR pos, XMVECTOR o
 	vCam = XMVector3TransformCoord(vCam, mRotX * mRotY);
 	//vCam = XMVector3Normalize(vCam);
 
-	/*
+	
 	RayCastData data;
 	XMStoreFloat3(&data.start, pos + offset);
 	XMFLOAT3 direction;
 	XMStoreFloat3(&data.dir, XMVector3Normalize(vCam));
+	data.dist = TPS_CAM_DISTANCE;
 
-	Model::RayCast(hWall_, &data);
-	if (data.hit)
+	uint32_t mask = LayerBit(CollisionLayer::OBSTACLE);
+	Collision::RayCast(data, mask);
+	if (data.isHit)
 	{
 		vCam = XMVectorSet(0.0f, 0.0f, -data.dist, 0.0f);
 		vCam = XMVector3TransformCoord(vCam, mRotX * mRotY);
 	}
-	*/
+	
 
 	XMFLOAT3 camPos;
 	XMStoreFloat3(&camPos, pos + offset + vCam);

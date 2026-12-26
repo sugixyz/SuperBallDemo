@@ -9,4 +9,6 @@ namespace Collision
 	inline void ReleaseColliiders() { CollisionManager::GetInstance().ReleaseColliders(); }
 	inline void AddCollider(Collider* col) { CollisionManager::GetInstance().AddCollider(col); }
 	inline void ClearCollider(Collider* col) { CollisionManager::GetInstance().ClearCollider(col); }
+
+	inline void RayCast(RayCastData& data, uint32_t mask) { CollisionManager::GetInstance().RayCast(data, mask); }
 }
